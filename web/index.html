@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess Leak Detector</title>
+  <meta name="description" content="Find the habits that keep costing you games on Chess.com and Lichess: clock trouble, thrown wins, weak openings, tilt.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chess Leak Detector">
+  <meta property="og:title" content="Chess Leak Detector">
+  <meta property="og:description" content="Finds the habits that keep costing you games on Chess.com and Lichess: clock trouble, thrown wins, weak openings, tilt.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chess Leak Detector findings marked with chess annotation symbols">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e131a" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3864'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-weight='700' font-size='34' text-anchor='middle' fill='%23ffffff'%3E%3F%3F%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Chess Leak Detector home">
+        <span class="brand-mark" aria-hidden="true">??</span>
+        <span class="brand-name">Chess Leak Detector</span>
+      </a>
+      <nav class="report-nav" aria-label="Report sections" hidden>
+        <a href="#leaks">Leaks</a>
+        <a href="#strengths">Strengths</a>
+        <a href="#numbers">Numbers</a>
+        <a href="#method">Method</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" id="download-btn" class="btn btn-quiet" hidden><span>Download<span class="wide-only"> report</span></span></button>
+        <button type="button" id="new-btn" class="btn btn-quiet" hidden><span>New<span class="wide-only"> analysis</span></span></button>
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="Switch between light and dark theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="intro" class="intro">
+      <div class="intro-copy">
+        <h1 class="intro-title">Where your rating leaks.</h1>
+        <p class="lede">Reads every game you've played on Chess.com or Lichess and finds the habits that keep costing you points: clock trouble, thrown wins, a weak opening, tilt.</p>
+
+        <form id="analyze-form" class="analyze-form" novalidate>
+          <fieldset class="site-toggle">
+            <legend class="sr-only">Where you play</legend>
+            <label><input type="radio" name="site" value="chesscom" checked><span>Chess.com</span></label>
+            <label><input type="radio" name="site" value="lichess"><span>Lichess</span></label>
+          </fieldset>
+          <div class="field-row">
+            <label class="field field-user">
+              <span class="field-label">Username</span>
+              <input id="username" name="username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="40" placeholder="Your username">
+            </label>
+            <label class="field field-period">
+              <span class="field-label">Period</span>
+              <select id="months" name="months">
+                <option value="3">Last 3 months</option>
+                <option value="6" selected>Last 6 months</option>
+                <option value="12">Last 12 months</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Analyze games</button>
+            <button type="button" id="demo-btn" class="btn btn-link">See a demo report</button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </div>
+
+      <aside class="intro-sample" aria-labelledby="sample-caption">
+        <ol class="sample-list">
+          <li><span class="glyph sev-high" aria-hidden="true">??</span><div><strong>Losing on the clock</strong><span>34% of losses were on time, 51 of them while level or ahead on material</span></div></li>
+          <li><span class="glyph sev-medium" aria-hidden="true">?</span><div><strong>The French Defense as Black</strong><span>25% score over 68 games</span></div></li>
+          <li><span class="glyph sev-high" aria-hidden="true">??</span><div><strong>Tilting after losses</strong><span>42% in the next game after a loss, 52% otherwise</span></div></li>
+          <li><span class="glyph good" aria-hidden="true">!</span><div><strong>The Italian Game as White</strong><span>66% over 109 games</span></div></li>
+        </ol>
+        <p id="sample-caption" class="sample-caption">Findings from the demo report, marked the way a chess book annotates moves.</p>
+      </aside>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="sr-only">How it works</h2>
+      <ol class="how-steps">
+        <li><span class="how-num" aria-hidden="true">1</span><div><strong>Downloads your games</strong><p data-static-text="Straight from the public Chess.com or Lichess API into your browser. No login, and nothing passes through a server.">From the public Chess.com or Lichess API. No login or password needed.</p></div></li>
+        <li><span class="how-num" aria-hidden="true">2</span><div><strong>Replays every move</strong><p>Tracks material and both clocks through each game, so it knows when you were winning and when you were short on time.</p></div></li>
+        <li><span class="how-num" aria-hidden="true">3</span><div><strong>Tests each pattern</strong><p>Flags a habit only when it holds up statistically, then links the exact games behind it.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="progress" class="progress" hidden aria-live="polite">
+      <h2 id="progress-title" class="progress-title">Analyzing</h2>
+      <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+      <ol class="progress-steps">
+        <li data-stage="fetch">Download games</li>
+        <li data-stage="parse">Replay every move</li>
+        <li data-stage="analyze">Look for leaks</li>
+      </ol>
+      <ul id="progress-log" class="progress-log"></ul>
+      <button type="button" id="cancel-btn" class="btn btn-link">Cancel</button>
+    </section>
+
+    <section id="report" class="report" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p data-static-text="Built by Daniel Opeyemi. The Python analysis runs in your browser through Pyodide, and game data comes straight from the public Chess.com and Lichess APIs.">Built by Daniel Opeyemi with Python, FastAPI and python-chess. Game data comes from the public Chess.com and Lichess APIs.</p>
+      <p class="footer-legal">Not affiliated with or endorsed by Chess.com or Lichess. <a href="privacy.html">Privacy</a> <a href="licenses.txt">Licenses</a></p>
+    </div>
+  </footer>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

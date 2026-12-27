@@ -1,0 +1,10 @@
+.cache/
+output/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+site/
+target/
+rust/testdata/

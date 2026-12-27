@@ -1,0 +1,12 @@
+# One-click deploy on Render (free plan): New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: chess-leaks
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn chess_leaks.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"

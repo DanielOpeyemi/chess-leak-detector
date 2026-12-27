@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess Leak Detector</title>
+  <meta name="description" content="Find the habits that keep costing you games on Chess.com and Lichess: clock trouble, thrown wins, weak openings, tilt.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chess Leak Detector">
+  <meta property="og:title" content="Chess Leak Detector">
+  <meta property="og:description" content="Finds the habits that keep costing you games on Chess.com and Lichess: clock trouble, thrown wins, weak openings, tilt.">
+  <meta property="og:url" content="{{SITE}}/">
+  <meta property="og:image" content="{{SITE}}/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A chess report dashboard under the headline: Where your rating leaks.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070818">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="app_bg.wasm" as="fetch" type="application/wasm" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="boot" class="boot" role="status"><span class="brand-mark" aria-hidden="true">??</span><p id="boot-text">Setting up the board</p></div>
+  <noscript><p class="boot-note">Chess Leak Detector analyzes your games inside the browser, so it needs JavaScript and WebAssembly turned on.</p></noscript>
+  <script type="module" src="boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy: Chess Leak Detector</title>
+  <meta name="description" content="What the Chess Leak Detector stores and sends: no cookies, no tracking, no accounts.">
+  <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e131a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3864'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-weight='700' font-size='34' text-anchor='middle' fill='%23ffffff'%3E%3F%3F%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Chess Leak Detector home">
+        <span class="brand-mark" aria-hidden="true">??</span>
+        <span class="brand-name">Chess Leak Detector</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn btn-quiet" href="./">Back to the app</a>
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="Switch between light and dark theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="doc">
+      <h1>Privacy</h1>
+      <p class="doc-updated">Last updated December 7, 2026</p>
+      <p class="doc-lede">No cookies, no analytics, no ads, no tracking and no accounts. Here is everything the site does with data.</p>
+
+      <h2>The games you analyze</h2>
+      <p>When you enter a username, your browser downloads that player's public games straight from Chess.com or Lichess and analyzes them on your device. The games and the report don't pass through a server run by this site, and nothing is kept after you close the page.</p>
+      <p>Chess.com and Lichess receive those requests the way they receive any visit to their sites, including your IP address, and their own privacy policies apply. Reports can show a player's Chess.com profile picture, which your browser loads from Chess.com.</p>
+
+      <h2>What's saved on your device</h2>
+      <p>If you use the theme button, your light or dark choice is saved in your browser's local storage so the site remembers it. Nothing else is saved. You can clear it at any time in your browser settings.</p>
+      <p>A report you download is a file on your computer. It doesn't send anything anywhere when you open it.</p>
+
+      <h2>The web host</h2>
+      <p>Like any website, the host that serves these pages keeps standard server logs, such as IP addresses and the pages requested, to run and protect the service.</p>
+
+      <h2>Running it yourself</h2>
+      <p>If you run the app on your own computer with <code>python app.py</code>, the downloads and the analysis happen on that computer instead, and a copy of downloaded games is cached there to save time.</p>
+
+      <h2>Not affiliated</h2>
+      <p>Chess Leak Detector is an independent project. It isn't affiliated with or endorsed by Chess.com or Lichess, whose names are trademarks of their respective owners. It uses only their public, documented APIs.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Built by Daniel Opeyemi.</p>
+      <p class="footer-legal">Not affiliated with or endorsed by Chess.com or Lichess. <a href="licenses.txt">Licenses</a></p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
