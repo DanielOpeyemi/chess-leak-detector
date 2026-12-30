@@ -2,7 +2,7 @@
 
 Finds the habits that keep costing you games. Point it at a Chess.com or Lichess username and it downloads the full game history, replays every move, and reports the patterns that are leaking rating: losing on the clock, letting won positions slip, a bad opening, tilt, late-night play. Each finding comes with how many points it cost, a concrete fix, and links to the exact games behind it.
 
-**Live site: [cozy-monstera-29b004.netlify.app](https://cozy-monstera-29b004.netlify.app/)**. No login or install, and there's a demo report if you don't play.
+**Live site: https://backgroundchess.netlify.app/**. No login or install, and there's a demo report if you don't play.
 
 ![The report's overview page, showing a simulated player](docs/overview.jpg)
 
